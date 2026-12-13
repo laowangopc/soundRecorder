@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fresh Porcelain & Mineral Teal Dimensional Palette */
+  --color-canvas: #F3F7F6;
+  --color-canvas-deep: #E8F0EE;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F7FAF9;
+  --color-surface-well: #EDF3F1;
+  --color-surface-well-deep: #E2ECE9;
+
+  --color-ink: #102320;
+  --color-ink-secondary: #48605B;
+  --color-ink-muted: #708883;
+
+  --color-brand: #0D9488;
+  --color-brand-bright: #14B8A6;
+  --color-brand-deep: #0F766E;
+  --color-brand-soft: #E6F7F5;
+  --color-brand-ink: #0B5D56;
+
+  --color-voice: #059669;
+  --color-voice-bright: #10B981;
+  --color-voice-soft: #E5F8F0;
+  --color-voice-ink: #065F46;
+
+  --color-coral: #E05A47;
+  --color-coral-bright: #F06E5B;
+  --color-coral-deep: #C44533;
+  --color-coral-soft: #FDEEEB;
+  --color-coral-ink: #9F2D1E;
+
+  --color-hairline: rgba(16, 35, 32, 0.08);
+  --color-hairline-strong: rgba(16, 35, 32, 0.14);
+
+  --font-display: ui-monospace, "SFMono-Regular", "Roboto Mono", Menlo, Consolas, monospace;
+  --font-headline: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-title: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-body: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-label: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background:
+      radial-gradient(900px 520px at 14% -8%, rgba(20, 184, 166, 0.11), transparent 65%),
+      radial-gradient(760px 480px at 88% -4%, rgba(56, 189, 248, 0.09), transparent 60%),
+      linear-gradient(180deg, #F6FAF9 0%, #EEF4F2 100%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Tactile Ceramic Elevation System */
+.card-ceramic {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 253, 252, 0.96) 100%);
+  border: 1px solid rgba(16, 35, 32, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(16, 35, 32, 0.04),
+    0 8px 20px -6px rgba(16, 48, 44, 0.08),
+    0 20px 38px -16px rgba(16, 48, 44, 0.06);
+}
+
+.card-ceramic-interactive {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 253, 252, 0.95) 100%);
+  border: 1px solid rgba(16, 35, 32, 0.075);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 1px 2px rgba(16, 35, 32, 0.04),
+    0 6px 16px -6px rgba(16, 48, 44, 0.07);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease-out;
+}
+
+.card-ceramic-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(13, 148, 136, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 4px rgba(16, 35, 32, 0.05),
+    0 14px 28px -8px rgba(13, 94, 88, 0.13),
+    0 24px 44px -18px rgba(16, 48, 44, 0.08);
+}
+
+/* Carved Porcelain Recessed Well */
+.surface-well {
+  background: linear-gradient(180deg, #EBF2F0 0%, #F2F7F5 100%);
+  border: 1px solid rgba(16, 35, 32, 0.06);
+  box-shadow:
+    inset 0 2px 5px rgba(16, 35, 32, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Tactile 3D Primary Button */
+.btn-3d-brand {
+  background: linear-gradient(180deg, #16B8A7 0%, #0D9488 55%, #0B8277 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(11, 118, 108, 0.35);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1.5px 0 rgba(7, 82, 75, 0.25),
+    0 6px 16px -4px rgba(13, 148, 136, 0.42),
+    0 2px 5px rgba(13, 148, 136, 0.22);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease-out,
+    filter 160ms ease-out;
+}
+
+.btn-3d-brand:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1.5px 0 rgba(7, 82, 75, 0.25),
+    0 10px 22px -4px rgba(13, 148, 136, 0.48),
+    0 3px 8px rgba(13, 148, 136, 0.24);
+}
+
+.btn-3d-brand:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow:
+    inset 0 2px 4px rgba(7, 82, 75, 0.28),
+    0 2px 6px -2px rgba(13, 148, 136, 0.3);
+}
+
+/* Tactile 3D Coral Action Button (End Recording) */
+.btn-3d-coral {
+  background: linear-gradient(180deg, #ED6C59 0%, #DF5642 55%, #CC4633 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(176, 52, 36, 0.32);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1.5px 0 rgba(145, 36, 22, 0.25),
+    0 6px 16px -4px rgba(223, 86, 66, 0.4),
+    0 2px 5px rgba(223, 86, 66, 0.2);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease-out,
+    filter 160ms ease-out;
+}
+
+.btn-3d-coral:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1.5px 0 rgba(145, 36, 22, 0.25),
+    0 10px 22px -4px rgba(223, 86, 66, 0.46);
+}
+
+.btn-3d-coral:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Tactile Raised Ceramic Pill/Icon Button */
+.btn-3d-surface {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F8F7 100%);
+  color: var(--color-ink);
+  border: 1px solid rgba(16, 35, 32, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 6px -1px rgba(16, 35, 32, 0.07),
+    0 1px 2px rgba(16, 35, 32, 0.04);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease-out,
+    border-color 160ms ease-out;
+}
+
+.btn-3d-surface:hover {
+  border-color: rgba(13, 148, 136, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 5px 12px -3px rgba(16, 48, 44, 0.12),
+    0 1px 2px rgba(16, 35, 32, 0.05);
+}
+
+.btn-3d-surface:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow:
+    inset 0 1px 3px rgba(16, 35, 32, 0.08),
+    0 1px 1px rgba(16, 35, 32, 0.03);
+}
+
+/* Frosted Glass Bar */
+.glass-bar {
+  background: rgba(246, 250, 249, 0.78);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-color: rgba(16, 35, 32, 0.07);
+}
+
+.wave-bar {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out, background-color 180ms ease-out;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-enter {
+  animation: cardEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 180ms ease-out both;
+}
+
+.animate-modal-pop {
+  animation: modalPopIn 260ms cubic-bezier(0.34, 1.38, 0.64, 1) both;
+}
+
+.spring-slider {
+  transition: transform 300ms cubic-bezier(0.34, 1.32, 0.64, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-bar,
+  .card-ceramic-interactive,
+  .btn-3d-brand,
+  .btn-3d-coral,
+  .btn-3d-surface,
+  .spring-slider,
+  .animate-view-enter,
+  .animate-card-enter,
+  .animate-modal-backdrop,
+  .animate-modal-pop {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

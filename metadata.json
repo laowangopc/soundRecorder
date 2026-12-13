@@ -1,0 +1,6 @@
+{
+  "name": "声记 · 智能静音会议录音",
+  "description": "智能静音会议录音应用，手动开始只录有效人声，无人声自动暂停写入，结束自动提炼核心结论与待办事项。",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

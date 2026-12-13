@@ -1,0 +1,13 @@
+{
+	"appId": "com.shengji.voicerecorder",
+	"appName": "声记",
+	"webDir": "dist",
+	"android": {
+		"allowMixedContent": false,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	},
+	"server": {
+		"androidScheme": "https"
+	}
+}

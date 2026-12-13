@@ -1,0 +1,753 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>声记 · 可交互原型（完整流程）</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d997f40902455de0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#9B2F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2410C',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#006D30',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#92F5A4',
+        'light-on-secondary-container': '#005323',
+        'light-tertiary': '#0051AF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8E2FF',
+        'light-on-tertiary-container': '#002E69',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FFDBD0',
+        'light-on-surface-variant': '#59413A',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#C2410C',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#79DB8D',
+        'dark-on-secondary': '#003916',
+        'dark-secondary-container': '#007635',
+        'dark-on-secondary-container': '#97FAA8',
+        'dark-tertiary': '#ADC6FF',
+        'dark-on-tertiary': '#002E69',
+        'dark-tertiary-container': '#004494',
+        'dark-on-tertiary-container': '#D8E2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#59413A',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#59413A',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#AC3400',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"JetBrains Mono"', 'sans-serif'],
+        'headline': ['"Noto Sans SC"', 'sans-serif'],
+        'title': ['"Noto Sans SC"', 'sans-serif'],
+        'body': ['"Noto Sans SC"', 'sans-serif'],
+        'label': ['"Noto Sans SC"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .wave-bar {
+      transition: transform 150ms ease-out, opacity 150ms ease-out, background-color 150ms ease-out;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="relative min-h-screen w-full max-w-md mx-auto bg-light-surface flex flex-col">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="min-h-screen flex flex-col">
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+          </span>
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-lg-mobile text-light-on-surface truncate" data-design-text-token="headline-lg-mobile">声记</h1>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">智能静音会议录音</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button type="button" data-nav="permissions" aria-label="安卓权限与保活" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">shield_lock</span>
+          </button>
+          <button type="button" data-nav="settings" aria-label="智能静音设置" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Quick Start Card -->
+        <article class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">hearing</span>
+              <span id="home-threshold-badge" class="font-label text-label-sm" data-design-text-token="label-sm">静音 5s 自动暂停已就绪</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.8s 缓冲</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">手动开始，只录有效人声</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">无人声时自动暂停写入，检测到说话立即恢复，会议结束时手动生成纪要。</p>
+          </div>
+
+          <button id="home-start-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">开始会议录音</span>
+          </button>
+        </article>
+
+        <!-- Recent Meetings -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">最近会议纪要</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">点击可查看详情</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div role="button" tabindex="0" data-nav="minutes" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">产品周会 · Q4 语音方案</h3>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums shrink-0" data-design-text-token="mono-sm">11:06</span>
+              </header>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">确定 5 秒静音自动暂停与 0.8 秒防漏字缓冲方案，周三下午接口联调。</p>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">今天 14:00 · 3 项待办</span>
+                <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">跳过静音 03:22</span>
+              </footer>
+            </div>
+
+            <div role="button" tabindex="0" data-nav="minutes" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">客户需求对齐会 · 华东区</h3>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums shrink-0" data-design-text-token="mono-sm">24:15</span>
+              </header>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">梳理离线会议室场景的音频导出格式，客户希望支持一键分享纪要卡片。</p>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">昨天 16:30 · 2 项待办</span>
+                <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">跳过静音 08:40</span>
+              </footer>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE RECORDING ==================== -->
+    <section id="view-recording" hidden class="min-h-screen flex flex-col justify-between">
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" data-nav="home" aria-label="收起返回首页" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">keyboard_arrow_down</span>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">新会议录音 · 实时进行中</h1>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">全程自动人声判断</p>
+          </div>
+        </div>
+
+        <button type="button" data-nav="settings" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">tune</span>
+          <span id="rec-threshold-label" class="font-label text-label-sm" data-design-text-token="label-sm">静音 5s 暂停</span>
+        </button>
+      </header>
+
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Focus Timer + Live Auto VAD Card -->
+        <article id="vad-card" class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center gap-gutter-lg">
+          <button id="sim-toggle-pill" type="button" class="cursor-pointer" aria-label="点击模拟无人声或恢复人声">
+            <span id="sim-pill-bg" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span id="sim-pill-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">graphic_eq</span>
+              <span id="sim-pill-text" class="font-label text-label-sm" data-design-text-token="label-sm">自动检测 · 有人声录制中</span>
+            </span>
+          </button>
+
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <p id="rec-total-timer" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">00:00:00</p>
+            <span id="rec-caption" class="font-body text-body-sm text-light-on-surface-variant text-center" data-design-text-token="body-sm">正在写入有效人声（点击上方状态胶囊可模拟静音/人声切换）</span>
+          </div>
+
+          <!-- Waveform -->
+          <div id="waveform-strip" class="w-full h-14 rounded-md bg-light-surface-container-low px-gutter-md flex items-center justify-center gap-gutter-xs" aria-hidden="true">
+            <span class="wave-bar w-1 h-4 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-8 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-10 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-5 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-11 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-7 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-9 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-4 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-12 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-6 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-8 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-5 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-10 rounded-full bg-light-secondary"></span>
+            <span class="wave-bar w-1 h-4 rounded-full bg-light-secondary"></span>
+          </div>
+
+          <div class="w-full grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+            <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">有效人声时长</span>
+              <span id="rec-voice-timer" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">00:00</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">已跳过静音</span>
+              <span id="rec-silence-timer" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">00:00</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Live Transcript Card -->
+        <article class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">subtitles</span>
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">实时转写预览</h2>
+            </div>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">自动过滤环境音</span>
+          </header>
+
+          <div id="live-transcript-box" class="flex flex-col gap-gutter-sm">
+            <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">已进入会议监听状态，仅在检测到人声时写入音频并实时转写。</p>
+          </div>
+        </article>
+      </main>
+
+      <footer class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md">
+        <button id="proto-manual-pause-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change shrink-0">
+          <span id="proto-manual-icon" class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">pause</span>
+          <span id="proto-manual-label" class="font-label text-label-lg" data-design-text-token="label-lg">手动暂停</span>
+        </button>
+
+        <button id="proto-end-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">stop_circle</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">结束录音</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 3: PROCESSING ==================== -->
+    <section id="view-processing" hidden class="min-h-screen flex flex-col justify-between">
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">录音已结束 · 正在生成纪要</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">完成后将自动跳转到纪要详情页</p>
+        </div>
+        <span class="font-mono text-mono-md text-light-primary tabular-nums" id="proc-percent" data-design-text-token="mono-md">20%</span>
+      </header>
+
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+        <article class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">正在为你提炼会议纪要</h2>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div id="proc-bar" class="h-full w-1/5 rounded-full bg-light-primary transition-all duration-surface-enter"></div>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">1. 合并有效人声片段</span>
+              <span id="step1-status" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">处理中...</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">2. 发言人区分与标点校对</span>
+              <span id="step2-status" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">等待中</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">3. 生成纪要摘要与待办清单</span>
+              <span id="step3-status" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">等待中</span>
+            </div>
+          </div>
+        </article>
+      </main>
+    </section>
+
+    <!-- ==================== VIEW 4: MEETING MINUTES ==================== -->
+    <section id="view-minutes" hidden class="min-h-screen flex flex-col justify-between">
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" data-nav="home" aria-label="返回首页" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">产品周会 · Q4 语音方案</h1>
+            <p id="min-stats-line" class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">有效人声 11:06（已跳过静音 03:22）</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+        <nav class="rounded-full bg-light-surface-container p-gutter-xs grid grid-cols-2 gap-gutter-xs">
+          <button id="min-tab-summary" type="button" class="py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant text-center">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">智能纪要</span>
+          </button>
+          <button id="min-tab-transcript" type="button" class="py-gutter-sm px-gutter-md rounded-full text-light-on-surface-variant text-center">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">原声转写</span>
+          </button>
+        </nav>
+
+        <div id="min-panel-summary" class="flex flex-col gap-gutter-lg">
+          <article class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">核心结论</h2>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">• 仅手动触发开始与结束，中间由本地人声检测自动暂停和恢复。</li>
+              <li class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">• 保留 0.8 秒开口前环形缓冲，避免每句话首字被截断。</li>
+              <li class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">• 本次共节省无人声环境音写入，转写纪要更精炼。</li>
+            </ul>
+          </article>
+
+          <article class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">待办事项</h2>
+            <label class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low cursor-pointer">
+              <input type="checkbox" class="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">完成安卓端人声检测阈值与后台保活实测</span>
+            </label>
+            <label class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low cursor-pointer">
+              <input type="checkbox" class="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">周三下午推进二期纪要接口联调</span>
+            </label>
+          </article>
+        </div>
+
+        <div id="min-panel-transcript" hidden class="flex flex-col gap-gutter-md">
+          <article class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">发言人 A：安卓端采用本地实时人声检测，只有说话时才写入音频文件。</p>
+            <div class="rounded-full bg-light-surface-container-low px-gutter-md py-gutter-xs text-center">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">已自动跳过无人声讨论间隙</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">发言人 B：收到，开口前 0.8 秒的环形缓冲也一并加上，确保不漏字。</p>
+          </article>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== VIEW 5: SILENCE SETTINGS ==================== -->
+    <section id="view-settings" hidden class="min-h-screen flex flex-col justify-between">
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-sm">
+        <button id="settings-back-btn" type="button" aria-label="返回" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <div>
+          <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">智能静音设置</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">修改后立即同步到录音页</p>
+        </div>
+      </header>
+
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+        <article class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">静音容忍时长</h2>
+            <span id="set-wait-val" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">5 秒后暂停</span>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <button type="button" data-wait="3" class="proto-wait-chip py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-center">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3 秒</span>
+            </button>
+            <button type="button" data-wait="5" class="proto-wait-chip py-gutter-sm rounded-md bg-light-primary text-light-on-primary border border-light-primary text-center">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">5 秒</span>
+            </button>
+            <button type="button" data-wait="8" class="proto-wait-chip py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-center">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">8 秒</span>
+            </button>
+            <button type="button" data-wait="12" class="proto-wait-chip py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-center">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">12 秒</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">连续无人声超过设定秒数即自动暂停写入，检测到说话立刻恢复。</p>
+        </article>
+      </main>
+    </section>
+
+    <!-- ==================== VIEW 6: PERMISSIONS ==================== -->
+    <section id="view-permissions" hidden class="min-h-screen flex flex-col justify-between">
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-sm">
+        <button type="button" data-nav="home" aria-label="返回首页" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <div>
+          <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">安卓录音权限与保活</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">熄屏开会时持续监测人声</p>
+        </div>
+      </header>
+
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">麦克风录音权限</span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">已授权</span>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">通知栏常驻保活</span>
+          <button type="button" class="proto-perm-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">去开启</button>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">忽略电池优化</span>
+          <button type="button" class="proto-perm-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">去设置</button>
+        </article>
+      </main>
+    </section>
+
+    <!-- ==================== MODAL: SHORT RECORDING ALERT ==================== -->
+    <div id="short-alert-modal" hidden class="fixed inset-0 z-30 flex items-center justify-center p-page-margin bg-light-on-surface/40">
+      <article class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col items-center text-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-variant text-light-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">voice_over_off</span>
+          </span>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">有效人声过短，确定结束吗？</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">当前有效人声不足 5 秒，可能无法生成完整会议纪要。</p>
+        </header>
+        <footer class="flex flex-col gap-gutter-sm">
+          <button id="alert-continue-btn" type="button" class="w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">继续录音</button>
+          <button id="alert-save-btn" type="button" class="w-full py-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg">仍要保存并生成</button>
+          <button id="alert-discard-btn" type="button" class="w-full py-gutter-sm rounded-full text-light-error font-label text-label-lg">放弃本次录音</button>
+        </footer>
+      </article>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const views = {
+        home: document.getElementById('view-home'),
+        recording: document.getElementById('view-recording'),
+        processing: document.getElementById('view-processing'),
+        minutes: document.getElementById('view-minutes'),
+        settings: document.getElementById('view-settings'),
+        permissions: document.getElementById('view-permissions')
+      };
+
+      let currentView = 'home';
+      let prevView = 'home';
+      let thresholdSec = 5;
+      let totalSec = 0;
+      let voiceSec = 0;
+      let silenceSec = 0;
+      let isVoiceActive = true;
+      let isManualPaused = false;
+      let recInterval = null;
+
+      function fmt(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function fmtHms(sec) {
+        return '00:' + fmt(sec);
+      }
+
+      function showView(name) {
+        if (name !== currentView) prevView = currentView;
+        currentView = name;
+        Object.keys(views).forEach(function (k) {
+          views[k].hidden = (k !== name);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          showView(el.getAttribute('data-nav'));
+        });
+      });
+
+      document.getElementById('settings-back-btn').addEventListener('click', function () {
+        showView(prevView === 'recording' ? 'recording' : 'home');
+      });
+
+      // Recording Simulation
+      const simPill = document.getElementById('sim-toggle-pill');
+      const simPillBg = document.getElementById('sim-pill-bg');
+      const simPillIcon = document.getElementById('sim-pill-icon');
+      const simPillText = document.getElementById('sim-pill-text');
+      const recCaption = document.getElementById('rec-caption');
+      const totalTimerEl = document.getElementById('rec-total-timer');
+      const voiceTimerEl = document.getElementById('rec-voice-timer');
+      const silenceTimerEl = document.getElementById('rec-silence-timer');
+      const waveBars = document.querySelectorAll('#waveform-strip .wave-bar');
+      const manualPauseBtn = document.getElementById('proto-manual-pause-btn');
+      const manualIcon = document.getElementById('proto-manual-icon');
+      const manualLabel = document.getElementById('proto-manual-label');
+
+      function renderVoiceState() {
+        if (isVoiceActive && !isManualPaused) {
+          simPillBg.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container';
+          simPillIcon.textContent = 'graphic_eq';
+          simPillText.textContent = '自动检测 · 有人声录制中';
+          recCaption.textContent = '正在写入有效人声（点击上方状态胶囊可模拟静音/人声切换）';
+          waveBars.forEach(function (b) {
+            b.classList.remove('bg-light-outline', 'opacity-40');
+            b.classList.add('bg-light-secondary');
+            b.style.transform = 'scaleY(1)';
+          });
+        } else {
+          simPillBg.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant';
+          simPillIcon.textContent = 'pause_circle';
+          simPillText.textContent = isManualPaused ? '已人工暂停 · 点击恢复自动' : '自动判断 · 无人声已暂停';
+          recCaption.textContent = isManualPaused ? '已人工暂停，点击「恢复自动」交回人声检测' : '连续无人声已自动暂停，检测到说话立即恢复';
+          waveBars.forEach(function (b) {
+            b.classList.remove('bg-light-secondary');
+            b.classList.add('bg-light-outline', 'opacity-40');
+            b.style.transform = 'scaleY(0.2)';
+          });
+        }
+      }
+
+      function startRecording() {
+        totalSec = 0;
+        voiceSec = 0;
+        silenceSec = 0;
+        isVoiceActive = true;
+        isManualPaused = false;
+        manualIcon.textContent = 'pause';
+        manualLabel.textContent = '手动暂停';
+        totalTimerEl.textContent = '00:00:00';
+        voiceTimerEl.textContent = '00:00';
+        silenceTimerEl.textContent = '00:00';
+        renderVoiceState();
+        showView('recording');
+
+        if (recInterval) clearInterval(recInterval);
+        recInterval = setInterval(function () {
+          totalSec += 1;
+          if (isVoiceActive && !isManualPaused) {
+            voiceSec += 1;
+          } else {
+            silenceSec += 1;
+          }
+          totalTimerEl.textContent = fmtHms(totalSec);
+          voiceTimerEl.textContent = fmt(voiceSec);
+          silenceTimerEl.textContent = fmt(silenceSec);
+        }, 1000);
+      }
+
+      document.getElementById('home-start-btn').addEventListener('click', startRecording);
+
+      simPill.addEventListener('click', function () {
+        if (isManualPaused) return;
+        isVoiceActive = !isVoiceActive;
+        renderVoiceState();
+      });
+
+      manualPauseBtn.addEventListener('click', function () {
+        isManualPaused = !isManualPaused;
+        manualIcon.textContent = isManualPaused ? 'play_arrow' : 'pause';
+        manualLabel.textContent = isManualPaused ? '恢复自动' : '手动暂停';
+        renderVoiceState();
+      });
+
+      // End Recording -> Short Check or Processing
+      const alertModal = document.getElementById('short-alert-modal');
+      function runProcessing() {
+        if (recInterval) clearInterval(recInterval);
+        showView('processing');
+        const bar = document.getElementById('proc-bar');
+        const pct = document.getElementById('proc-percent');
+        const s1 = document.getElementById('step1-status');
+        const s2 = document.getElementById('step2-status');
+        const s3 = document.getElementById('step3-status');
+
+        bar.style.width = '25%';
+        pct.textContent = '25%';
+        s1.textContent = '处理中...';
+        s2.textContent = '等待中';
+        s3.textContent = '等待中';
+
+        setTimeout(function () {
+          bar.style.width = '68%';
+          pct.textContent = '68%';
+          s1.textContent = '已完成';
+          s2.textContent = '校对中...';
+        }, 800);
+
+        setTimeout(function () {
+          bar.style.width = '100%';
+          pct.textContent = '100%';
+          s2.textContent = '已完成';
+          s3.textContent = '已完成';
+        }, 1600);
+
+        setTimeout(function () {
+          document.getElementById('min-stats-line').textContent =
+            '有效人声 ' + fmt(voiceSec) + '（已跳过静音 ' + fmt(silenceSec) + '）';
+          showView('minutes');
+        }, 2200);
+      }
+
+      document.getElementById('proto-end-btn').addEventListener('click', function () {
+        if (voiceSec < 5) {
+          alertModal.hidden = false;
+        } else {
+          runProcessing();
+        }
+      });
+
+      document.getElementById('alert-continue-btn').addEventListener('click', function () {
+        alertModal.hidden = true;
+      });
+      document.getElementById('alert-save-btn').addEventListener('click', function () {
+        alertModal.hidden = true;
+        runProcessing();
+      });
+      document.getElementById('alert-discard-btn').addEventListener('click', function () {
+        alertModal.hidden = true;
+        if (recInterval) clearInterval(recInterval);
+        showView('home');
+      });
+
+      // Minutes Tabs
+      const minTabSummary = document.getElementById('min-tab-summary');
+      const minTabTranscript = document.getElementById('min-tab-transcript');
+      const minPanelSummary = document.getElementById('min-panel-summary');
+      const minPanelTranscript = document.getElementById('min-panel-transcript');
+
+      minTabSummary.addEventListener('click', function () {
+        minTabSummary.className = 'py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant text-center';
+        minTabTranscript.className = 'py-gutter-sm px-gutter-md rounded-full text-light-on-surface-variant text-center';
+        minPanelSummary.hidden = false;
+        minPanelTranscript.hidden = true;
+      });
+
+      minTabTranscript.addEventListener('click', function () {
+        minTabTranscript.className = 'py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant text-center';
+        minTabSummary.className = 'py-gutter-sm px-gutter-md rounded-full text-light-on-surface-variant text-center';
+        minPanelSummary.hidden = true;
+        minPanelTranscript.hidden = false;
+      });
+
+      // Settings Threshold Sync
+      document.querySelectorAll('.proto-wait-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          thresholdSec = Number(chip.getAttribute('data-wait'));
+          document.querySelectorAll('.proto-wait-chip').forEach(function (c) {
+            const active = Number(c.getAttribute('data-wait')) === thresholdSec;
+            c.className = active
+              ? 'proto-wait-chip py-gutter-sm rounded-md bg-light-primary text-light-on-primary border border-light-primary text-center'
+              : 'proto-wait-chip py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-center';
+          });
+          document.getElementById('set-wait-val').textContent = thresholdSec + ' 秒后暂停';
+          document.getElementById('home-threshold-badge').textContent = '静音 ' + thresholdSec + 's 自动暂停已就绪';
+          document.getElementById('rec-threshold-label').textContent = '静音 ' + thresholdSec + 's 暂停';
+        });
+      });
+
+      // Permissions Grant
+      document.querySelectorAll('.proto-perm-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.className = 'proto-perm-btn px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
+          btn.textContent = '已授权';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
